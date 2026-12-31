@@ -159,10 +159,11 @@ export default function EmployeeTable() {
               type="date"
               name="tungay"
               id="tungay"
-              value={tungay}
-              onChange={(e) => setTuNgay(e.target.value)}
+              defaultValue={tungay}
+              // onChange={(e) => setTuNgay(e.target.value)}
               required
               className="flex-1 ml-auto bg-white"
+              disabled
             />
           </div>
           <div className="flex gap-2 items-center">
@@ -177,9 +178,10 @@ export default function EmployeeTable() {
               type="date"
               name="denngay"
               id="denngay"
-              value={denngay}
+              defaultValue={denngay}
               max={format(endOfMonth(new Date(tungay)), "yyyy-MM-dd")}
-              onChange={(e) => setDenngay(e.target.value)}
+              // onChange={(e) => setDenngay(e.target.value)}
+              disabled
               required
               className="flex-1 ml-auto bg-white"
             />
