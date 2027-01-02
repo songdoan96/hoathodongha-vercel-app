@@ -14,15 +14,18 @@ export interface OvertimesCreateDTO {
 }
 
 export interface OvertimesUpdateDTO {
-  bophan?: string;
-  ngay?: string;
-  gio?: string;
-  lydo?: string;
-  danhsach?: OvertimeEmployee[];
-  totruong?: string;
-  quandoc?: string | null;
-  lanhdao?: string | null;
-  status?: boolean;
+  // bophan?: string;
+  // ngay?: string;
+  // gio?: string;
+  // lydo?: string;
+  // danhsach?: OvertimeEmployee[];
+  // totruong?: string;
+  // quandoc?: string | null;
+  // lanhdao?: string | null;
+  // status?: boolean;
+  tungay: string;
+  denngay: string;
+  gio: string;
 }
 // interface OvertimeEmployee {
 //   msnv: string;

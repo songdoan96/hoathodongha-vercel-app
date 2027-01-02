@@ -4,6 +4,7 @@ import {
   CalendarDays,
   CircleCheckBig,
   Clock3,
+  Edit,
   Hash,
   MessageCircleQuestionMark,
   Plus,
@@ -34,6 +35,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 function OvertimeCreate({ params: { id } }: Route.LoaderArgs) {
   const { data: overtime, isLoading } = useOvertimesFindOne(id);
   const { user } = useAuthStore();
+  console.log("🚀 ~ OvertimeCreate ~ user:", user);
   const { mutate: mutateUpdate } = useOvertimesUpdate();
   const [employeeAdd, setEmployeeAdd] = useState({
     hoten: "",
@@ -140,6 +142,11 @@ function OvertimeCreate({ params: { id } }: Route.LoaderArgs) {
                 </span>
                 <span className="flex-1">: {overtime?.lydo}</span>
               </div>
+              {(user?.bophan === "tochuc" || user?.bophan === "admin") && (
+                <Link to={routers().overtime.edit(id)}>
+                  <Edit color="blue" />
+                </Link>
+              )}
             </div>
             {overtime.status && (
               <h1 className="uppercase text-center my-8 font-semibold border-y py-2 text-xl lg:text-2xl shadow text-blue-900">
@@ -187,7 +194,7 @@ function OvertimeCreate({ params: { id } }: Route.LoaderArgs) {
                         <td className="text-center border p-1">
                           <div className="flex justify-center items-center gap-4">
                             <span>{index + 1}</span>
-                            {checkRole("admin") && (
+                            {(checkRole("admin") || checkRole("tochuc")) && (
                               <Button
                                 className="bg-red-50"
                                 onClick={() => handleDeleteEmployee(emp.msnv)}
@@ -257,10 +264,11 @@ function OvertimeCreate({ params: { id } }: Route.LoaderArgs) {
                     ))}
                     {(user?.bophan === "admin" ||
                       user?.bophan === "lanhdao" ||
-                      user?.bophan === "giamdoc") && (
+                      user?.bophan === "giamdoc" ||
+                      user?.bophan === "tochuc") && (
                       <tr>
                         <td className="text-center border p-1 uppercase text-blue-500 font-semibold">
-                          Thêm
+                          Thêm NV
                         </td>
                         <td className="text-center border p-1">
                           <Input

@@ -8,6 +8,7 @@ import { Label } from "~/components/ui/label";
 import { useOvertimesEdit, useOvertimesFindOne } from "~/hooks/overtimes-hook";
 import useAuthStore from "~/stores/auth-store";
 import type { Route } from "./+types/detail";
+import { format } from "date-fns";
 export async function loader({ params }: Route.ClientLoaderArgs) {
   return params.id;
 }
@@ -18,22 +19,28 @@ function OvertimeEdit({ params: { id } }: Route.ClientLoaderArgs) {
   const { user } = useAuthStore();
   const { mutate: mutateEdit } = useOvertimesEdit();
   const [gio, setGio] = useState("");
+  const [tungay, setTungay] = useState("");
+  const [denngay, setDenngay] = useState("");
   useEffect(() => {
     if (overtime) {
       // setNgay(overtime.ngay);
       setGio(overtime.gio);
+      setTungay(format(overtime.tungay, "yyyy-MM-dd"));
+      setDenngay(format(overtime.denngay, "yyyy-MM-dd"));
     }
   }, [overtime]);
 
   function handleEdit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (user && gio) {
+    if (user && gio && tungay && denngay) {
       mutateEdit({
         id,
         formData: {
           // ngay,
           gio,
-          lanhdao: user.name,
+          // lanhdao: user.name,
+          tungay,
+          denngay,
         },
       });
     }
@@ -54,23 +61,33 @@ function OvertimeEdit({ params: { id } }: Route.ClientLoaderArgs) {
         >
           <div className="bg-blue-100 shadow-xl p-2 lg:p-4 flex flex-col gap-2">
             <div className="flex gap-2">
-              <p className="uppercase text-blue-500 font-semibold w-32">Bộ phận</p>
+              <p className="uppercase text-blue-500 font-semibold w-32">
+                Bộ phận
+              </p>
               <p>: {overtime?.bophan}</p>
             </div>
             <div className="flex gap-2">
-              <p className="uppercase text-blue-500 font-semibold w-32">Lý do</p>
+              <p className="uppercase text-blue-500 font-semibold w-32">
+                Lý do
+              </p>
               <p>: {overtime?.lydo}</p>
             </div>
             <div className="flex gap-2">
-              <p className="uppercase text-blue-500 font-semibold w-32">Số lượng</p>
+              <p className="uppercase text-blue-500 font-semibold w-32">
+                Số lượng
+              </p>
               <p>: {overtime?.danhsach.length} người</p>
             </div>
             <div className="flex gap-2">
-              <p className="uppercase text-blue-500 font-semibold w-32">Tổ trưởng</p>
+              <p className="uppercase text-blue-500 font-semibold w-32">
+                Tổ trưởng
+              </p>
               <p>: {overtime?.totruong}</p>
             </div>
             <div className="flex gap-2">
-              <p className="uppercase text-blue-500 font-semibold w-32">Quản đốc</p>
+              <p className="uppercase text-blue-500 font-semibold w-32">
+                Quản đốc
+              </p>
               <p>: {overtime?.quandoc}</p>
             </div>
           </div>
@@ -96,10 +113,32 @@ function OvertimeEdit({ params: { id } }: Route.ClientLoaderArgs) {
                   required
                 />
               </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="tungay">Từ ngày</Label>
+                <Input
+                  value={tungay}
+                  id="tungay"
+                  name="tungay"
+                  onChange={(e) => setTungay(e.target.value)}
+                  required
+                  type="date"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="denngay">Đến ngày</Label>
+                <Input
+                  value={denngay}
+                  id="denngay"
+                  name="denngay"
+                  onChange={(e) => setDenngay(e.target.value)}
+                  required
+                  type="date"
+                />
+              </div>
               <div className="mx-auto mt-8">
                 <Button type="submit" className="uppercase">
                   <Signature />
-                  <span>Sửa và ký đơn</span>
+                  <span>Sửa</span>
                 </Button>
               </div>
             </div>
