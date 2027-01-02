@@ -10,7 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../../guards/auth.guard';
-import { CreateOvertimesDto } from './overtimes.dto';
+import { CreateOvertimesDto, UpdateOvertimesDto } from './overtimes.dto';
 import { OvertimesService } from './overtimes.service';
 
 @Controller('overtimes')
@@ -40,7 +40,7 @@ export class OvertimesController {
   // @UseGuards(AuthGuard)
   // Prisma.OvertimeUpdateInput
   @Patch(':id')
-  update(@Param('id') id: string, @Body() data: any) {
+  update(@Param('id') id: string, @Body() data: UpdateOvertimesDto) {
     return this.overtimesService.update(id, data);
   }
 

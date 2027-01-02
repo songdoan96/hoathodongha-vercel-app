@@ -25,3 +25,8 @@ class OvertimeDayEmployee {
   day: string;
   status: boolean;
 }
+export class UpdateOvertimesDto {
+  tungay: string;
+  denngay: string;
+  gio: string;
+}

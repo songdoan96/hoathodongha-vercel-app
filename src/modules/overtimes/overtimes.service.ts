@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { endOfMonth, startOfMonth } from 'date-fns';
 import { PrismaService } from '../prisma/prisma.service';
-import { CreateOvertimesDto } from './overtimes.dto';
+import { CreateOvertimesDto, UpdateOvertimesDto } from './overtimes.dto';
 
 @Injectable()
 export class OvertimesService {
@@ -43,10 +43,14 @@ export class OvertimesService {
     });
   }
 
-  async update(id: string, data: any) {
+  async update(id: string, data: UpdateOvertimesDto) {
     return await this.prisma.overtime.update({
       where: { id },
-      data,
+      data: {
+        ...data,
+        tungay: new Date(data.tungay),
+        denngay: new Date(data.denngay),
+      },
     });
   }
 
