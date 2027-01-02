@@ -40,7 +40,7 @@ export class OvertimesController {
   // @UseGuards(AuthGuard)
   // Prisma.OvertimeUpdateInput
   @Patch(':id')
-  update(@Param('id') id: string, @Body() data: UpdateOvertimesDto) {
+  update(@Param('id') id: string, @Body() data: any) {
     return this.overtimesService.update(id, data);
   }
 
