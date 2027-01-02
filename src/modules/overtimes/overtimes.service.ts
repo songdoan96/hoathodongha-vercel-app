@@ -43,7 +43,7 @@ export class OvertimesService {
     });
   }
 
-  async update(id: string, data: UpdateOvertimesDto) {
+  async update(id: string, data: any) {
     return await this.prisma.overtime.update({
       where: { id },
       data: {
