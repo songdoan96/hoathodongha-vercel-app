@@ -43,14 +43,20 @@ export class OvertimesService {
     });
   }
 
+  // async update(id: string, data: any) {
+  //   return await this.prisma.overtime.update({
+  //     where: { id },
+  //     data: {
+  //       ...data,
+  //       tungay: new Date(data.tungay),
+  //       denngay: new Date(data.denngay),
+  //     },
+  //   });
+  // }
   async update(id: string, data: any) {
     return await this.prisma.overtime.update({
       where: { id },
-      data: {
-        ...data,
-        tungay: new Date(data.tungay),
-        denngay: new Date(data.denngay),
-      },
+      data,
     });
   }
 
